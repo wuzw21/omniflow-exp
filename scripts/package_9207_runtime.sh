@@ -137,7 +137,11 @@ install_release() {
   mkdir -p "$transfer_root/output/point_sparse_graph_original_multimodal_v1/full_seed17"
   install -m 0644 "$payload/assets/omnitransfer/model.pt" \
     "$transfer_root/output/point_sparse_graph_original_multimodal_v1/full_seed17/model.pt"
-  home_root="$(cd "$omni_root/../.." && pwd)"
+  # Resolve the host home from the active account.  The canonical checkouts
+  # exist both under ~/Projects/Omni (local/9207 layout) and directly under
+  # ~/Projects (4090 layout); deriving it from a fixed number of parent
+  # directories produces /home/Android on the latter layout.
+  home_root="${HOME:-$(cd "$omni_root/../.." && pwd)}"
   sed \
     -e "s|@HOME_ROOT@|$home_root|g" \
     -e "s|@OMNI_ROOT@|$omni_root|g" \
