@@ -191,6 +191,24 @@ is evidence of a rejection path, not proof that the target was absent or that
 the top candidate was wrong. The device rows remain `pending_physical_device`
 until the required real-phone operation has been observed.
 
+## 2026-12-02 executed supplementary artifacts
+
+The first action-level replacement for page-only PAPT evidence is documented in
+`docs/experiments/CROSS_DEVICE_TRAJECTORY_100_20261202.md`. Its fixed 100-row
+cross-device trajectory set is balanced over Standard/Fold/Tablet and is scored
+with the canonical V10 matcher plus layout, resource-id, and text baselines.
+The complete 312-row candidate pool is retained as an audit so the fixed set is
+not the only reported result. Labels are silver raw-step alignments pending
+manual review, and the run is XML-only when full screenshots are unavailable.
+
+Function and cloud-device evidence is documented in
+`docs/experiments/FUNCTION_AND_CLOUD_EVIDENCE_20261202.md`. The cached Function
+audit separates successful fast-path replays from fallback-recovered episodes.
+The 4090 ten-task smoke currently contains fixed-replay evidence only because
+the configured model endpoint rejected the OmniFlow requests. No cloud
+OmniFlow-versus-1:1 speedup is admitted until the paired model-backed runs
+complete.
+
 ### 2026-11-07 emulator supplemental validation
 
 The same `SystemBluetoothTurnOn` source Memory was exercised on the 4090
